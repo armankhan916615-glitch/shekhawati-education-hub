@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sekhawati Education Hub - Free learning resources for students.">
+  <title>Sekhawati Education Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="#home">Sekhawati <span>Education Hub</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#classes">Classes</a>
+      <a href="#learning">Study Material</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR FREE LEARNING PLATFORM</span>
+        <h1>Learn Better.<br><span>Grow Better.</span></h1>
+        <p>Explore classes, subjects, chapters, notes and practice tests in one place.</p>
+        <a href="#classes" class="btn">Explore Classes</a>
+      </div>
+    </section>
+
+    <section id="classes" class="section">
+      <div class="section-heading">
+        <span class="eyebrow">START LEARNING</span>
+        <h2>Choose Your Class</h2>
+        <p>Select your class to find subjects and chapters.</p>
+      </div>
+      <div id="class-list" class="class-grid"></div>
+    </section>
+
+    <section id="learning" class="section learning-section">
+      <div class="section-heading">
+        <span class="eyebrow">STUDY SPACE</span>
+        <h2>Find Your Study Material</h2>
+        <p>Choose a class, subject and chapter.</p>
+      </div>
+
+      <div class="selection-box">
+        <div>
+          <label for="classSelect">Select Class</label>
+          <select id="classSelect">
+            <option value="">Choose Class</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="subjectSelect">Select Subject</label>
+          <select id="subjectSelect" disabled>
+            <option value="">Choose Subject</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="chapterSearch" type="search" placeholder="Search a chapter..." disabled>
+      </div>
+
+      <div id="chapterList" class="chapter-grid">
+        <p class="empty-message">Choose a class and subject to see chapters.</p>
+      </div>
+
+      <section id="materialPanel" class="material-panel" hidden>
+        <div class="material-heading">
+          <div>
+            <span class="eyebrow">CHAPTER MATERIAL</span>
+            <h2 id="materialTitle">Chapter</h2>
+          </div>
+          <button id="closeMaterial" class="secondary-btn" type="button">Close</button>
+        </div>
+
+        <div class="material-actions">
+          <button id="downloadNotes" class="action-btn" type="button">Download Notes PDF</button>
+          <button id="videoLink" class="action-btn video-btn" type="button">Find Video Lecture</button>
+        </div>
+
+        <article id="notesContent" class="notes-content"></article>
+
+        <div class="quiz-section">
+          <h3>Chapter Practice Quiz</h3>
+          <p id="quizIntro">Test your understanding.</p>
+          <div id="quizArea"></div>
+          <button id="submitQuiz" class="btn" type="button" hidden>Submit Quiz</button>
+          <div id="quizResult" aria-live="polite"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="about" class="section about-section">
+      <div class="section-heading">
+        <span class="eyebrow">ABOUT US</span>
+        <h2>Sekhawati Education Hub</h2>
+        <p>A learning platform for students from Class 1 to Class 12.</p>
+      </div>
+      <p class="about-text">
+        Our aim is to make learning simple and accessible.
+        Students can explore available subjects, chapters and study resources.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <h3>Sekhawati Education Hub</h3>
+    <p>Learn Better. Grow Better. Succeed Together.</p>
+    <p>© 2026 Sekhawati Education Hub</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
