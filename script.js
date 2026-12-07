@@ -1,532 +1,253 @@
+/* Sekhawati Education Hub — content-aware study browser.
+   Only chapters with uploaded note files are shown as available. */
+(function () {
+  "use strict";
 
-// ==========================================
-// SEKHAWATI EDUCATION HUB
-// Complete website JavaScript
-// ==========================================
+  const classList = document.getElementById("class-list");
+  const classSelect = document.getElementById("classSelect");
+  const subjectSelect = document.getElementById("subjectSelect");
+  const chapterSearch = document.getElementById("chapterSearch");
+  const chapterList = document.getElementById("chapterList");
+  const materialPanel = document.getElementById("materialPanel");
+  const materialTitle = document.getElementById("materialTitle");
+  const notesContent = document.getElementById("notesContent");
+  const downloadNotes = document.getElementById("downloadNotes");
+  const videoLink = document.getElementById("videoLink");
+  const closeMaterial = document.getElementById("closeMaterial");
+  const quizArea = document.getElementById("quizArea");
+  const submitQuiz = document.getElementById("submitQuiz");
+  const quizResult = document.getElementById("quizResult");
+  const quizIntro = document.getElementById("quizIntro");
 
-// SUBJECTS FOR CLASSES 1 TO 12
-const subjects = {
-  1: ["Hindi", "English", "Maths", "EVS"],
-  2: ["Hindi", "English", "Maths", "EVS"],
-  3: ["Hindi", "English", "Maths", "EVS"],
-  4: ["Hindi", "English", "Maths", "EVS"],
-  5: ["Hindi", "English", "Maths", "EVS"],
-  6: ["Hindi", "English", "Maths", "Science", "Social Science"],
-  7: ["Hindi", "English", "Maths", "Science", "Social Science"],
-  8: ["Hindi", "English", "Maths", "Science", "Social Science"],
-  9: ["Hindi", "English", "Maths", "Science", "Social Science"],
-  10: ["Hindi", "English", "Maths", "Science", "Social Science"],
-  11: ["Physics", "Chemistry", "Biology", "English", "Hindi"],
-  12: ["Physics", "Chemistry", "Biology", "English", "Hindi"]
-};
-
-// CHAPTER LISTS
-// Class 12 lists are initial examples.
-// Verify them against the current RBSE syllabus.
-const chapters = {
-  Physics: [
-    "Electric Charges and Fields",
-    "Electrostatic Potential and Capacitance",
-    "Current Electricity",
-    "Moving Charges and Magnetism",
-    "Magnetism and Matter",
-    "Electromagnetic Induction",
-    "Alternating Current",
-    "Electromagnetic Waves",
-    "Ray Optics and Optical Instruments",
-    "Wave Optics",
-    "Dual Nature of Radiation and Matter",
-    "Atoms",
-    "Nuclei",
-    "Semiconductor Electronics"
-  ],
-
-  Chemistry: [
-    "Solutions",
-    "Electrochemistry",
-    "Chemical Kinetics",
-    "The d- and f-Block Elements",
-    "Coordination Compounds",
-    "Haloalkanes and Haloarenes",
-    "Alcohols, Phenols and Ethers",
-    "Aldehydes, Ketones and Carboxylic Acids",
-    "Amines",
-    "Biomolecules"
-  ],
-
-  Biology: [
-    "Sexual Reproduction in Flowering Plants",
-    "Human Reproduction",
-    "Reproductive Health",
-    "Principles of Inheritance and Variation",
-    "Molecular Basis of Inheritance",
-    "Evolution",
-    "Human Health and Disease",
-    "Microbes in Human Welfare",
-    "Biotechnology: Principles and Processes",
-    "Biotechnology and its Applications",
-    "Organisms and Populations",
-    "Ecosystem",
-    "Biodiversity and Conservation"
-  ],
-
-  English: [
-    "Flamingo",
-    "Vistas",
-    "Reading Skills",
-    "Writing Skills",
-    "Grammar"
-  ],
-
-  Hindi: [
-    "गद्य खंड",
-    "काव्य खंड",
-    "पूरक पुस्तक",
-    "व्याकरण",
-    "लेखन कौशल"
-  ]
-};
-
-// SAMPLE NOTES FOR ONE BIOLOGY CHAPTER
-// Add verified chapter notes in this same format later.
-const notesData = {
-  "Sexual Reproduction in Flowering Plants": {
-    introduction:
-      "पुष्पी पौधों में लैंगिक जनन वह प्रक्रिया है जिसमें नर और मादा युग्मक बनते हैं तथा उनके संलयन से युग्मनज (zygote) बनता है।",
-
-    topics: [
-      {
-        heading: "1. Flower",
-        text:
-          "फूल आवृतबीजी पौधों का जनन अंग है। इसके प्रमुख जनन भाग पुंकेसर (stamen) और स्त्रीकेसर (pistil) होते हैं।"
-      },
-      {
-        heading: "2. Stamen",
-        text:
-          "पुंकेसर फूल का नर जनन भाग है। इसके दो मुख्य भाग होते हैं—परागकोश (anther) और तंतु (filament)। परागकोश में परागकण बनते हैं।"
-      },
-      {
-        heading: "3. Pistil",
-        text:
-          "स्त्रीकेसर फूल का मादा जनन भाग है। इसके तीन भाग हैं—वर्तिकाग्र (stigma), वर्तिका (style) और अंडाशय (ovary)। अंडाशय में बीजांड पाए जाते हैं।"
-      },
-      {
-        heading: "4. Pollination",
-        text:
-          "परागण वह प्रक्रिया है जिसमें परागकण परागकोश से वर्तिकाग्र तक पहुँचते हैं। यह स्वपरागण या परपरागण हो सकता है।"
-      },
-      {
-        heading: "5. Fertilisation",
-        text:
-          "निषेचन नर और मादा युग्मकों का संलयन है। आवृतबीजी पौधों में द्विनिषेचन होता है, जिसमें युग्मक-संलयन (syngamy) और त्रिसंलयन (triple fusion) शामिल हैं।"
-      }
+  const available = {
+    "Physics": [
+      ["विद्युत आवेश तथा क्षेत्र", "physics/chapter-01-electric-charges-fields-hi.md"],
+      ["स्थिरवैद्युत विभव तथा धारिता", "physics/chapter-02-electrostatic-potential-capacitance-hi.md"],
+      ["विद्युत धारा", "physics/chapter-03-current-electricity-hi.md"]
     ],
+    "Chemistry": [
+      ["विलयन", "chemistry/chapter-01-solutions-hi.md"],
+      ["विद्युत रसायन", "chemistry/chapter-02-electrochemistry-hi.md"],
+      ["रासायनिक बलगतिकी", "chemistry/chapter-03-chemical-kinetics-hi.md"]
+    ],
+    "Biology": [
+      ["पुष्पी पौधों में लैंगिक जनन", "biology/chapter-01-sexual-reproduction-hi.md"],
+      ["मानव जनन", "biology/chapter-02-human-reproduction-hi.md"],
+      ["जनन स्वास्थ्य", "biology/chapter-03-reproductive-health-hi.md"]
+    ],
+    "English": [
+      ["The Last Lesson", "english/chapter-01-the-last-lesson-hi-en.md"],
+      ["Lost Spring", "english/chapter-02-lost-spring-hi-en.md"],
+      ["Deep Water", "english/chapter-03-deep-water-hi-en.md"]
+    ],
+    "Hindi": [
+      ["आत्मपरिचय", "hindi/chapter-01-aroh-aatmparichay-hi.md"],
+      ["एक गीत", "hindi/chapter-02-aroh-ek-geet-hi.md"],
+      ["पतझर में टूटी पत्तियाँ", "hindi/chapter-03-aroh-patjhad-mein-tooti-pattiyan-hi.md"]
+    ]
+  };
 
-    conclusion:
-      "निषेचन के बाद सामान्यतः बीजांड बीज में तथा अंडाशय फल में विकसित होता है।"
-  }
-};
+  const classSubjects = {
+    1: ["हिंदी", "English", "गणित", "पर्यावरण अध्ययन"],
+    2: ["हिंदी", "English", "गणित", "पर्यावरण अध्ययन"],
+    3: ["हिंदी", "English", "गणित", "पर्यावरण अध्ययन"],
+    4: ["हिंदी", "English", "गणित", "पर्यावरण अध्ययन"],
+    5: ["हिंदी", "English", "गणित", "पर्यावरण अध्ययन"],
+    6: ["हिंदी", "English", "गणित", "विज्ञान", "सामाजिक विज्ञान"],
+    7: ["हिंदी", "English", "गणित", "विज्ञान", "सामाजिक विज्ञान"],
+    8: ["हिंदी", "English", "गणित", "विज्ञान", "सामाजिक विज्ञान"],
+    9: ["हिंदी", "English", "गणित", "विज्ञान", "सामाजिक विज्ञान"],
+    10: ["हिंदी", "English", "गणित", "विज्ञान", "सामाजिक विज्ञान"],
+    11: ["भौतिक विज्ञान", "रसायन विज्ञान", "जीव विज्ञान", "English", "हिंदी"],
+    12: ["Physics", "Chemistry", "Biology", "English", "Hindi"]
+  };
 
-// SAMPLE QUIZ FOR THE SAME CHAPTER
-const quizData = {
-  "Sexual Reproduction in Flowering Plants": [
-    {
-      question: "फूल का नर जनन भाग कौन-सा है?",
-      options: ["स्त्रीकेसर", "पुंकेसर", "अंडाशय", "वर्तिकाग्र"],
-      answer: 1
-    },
-    {
-      question: "फूल का कौन-सा भाग परागकण ग्रहण करता है?",
-      options: ["परागकोश", "तंतु", "वर्तिकाग्र", "बीजांड"],
-      answer: 2
-    },
-    {
-      question: "बीजांड कहाँ पाए जाते हैं?",
-      options: ["परागकोश", "अंडाशय", "पंखुड़ी", "बाह्यदल"],
-      answer: 1
-    },
-    {
-      question: "परागण किसे कहते हैं?",
-      options: [
-        "Fusion of gametes",
-        "Formation of seeds",
-        "Transfer of pollen to stigma",
-        "Formation of fruit"
-      ],
-      answer: 2
-    },
-    {
-      question: "द्विनिषेचन किसमें पाया जाता है?",
-      options: [
-        "Algae",
-        "Fungi",
-        "Angiosperms",
-        "Bryophytes"
-      ],
-      answer: 2
-    }
-  ]
-};
+  const quizData = {
+    "पुष्पी पौधों में लैंगिक जनन": [
+      { q: "फूल का नर जनन भाग कौन-सा है?", o: ["स्त्रीकेसर", "पुंकेसर", "अंडाशय", "वर्तिकाग्र"], a: 1 },
+      { q: "परागकण किस भाग में बनते हैं?", o: ["वर्तिकाग्र", "अंडाशय", "परागकोश", "बीजांड"], a: 2 },
+      { q: "बीजांड कहाँ पाए जाते हैं?", o: ["अंडाशय", "परागकोश", "पंखुड़ी", "तंतु"], a: 0 },
+      { q: "परागण किसे कहते हैं?", o: ["युग्मकों का संलयन", "परागकण का वर्तिकाग्र तक पहुँचना", "बीज बनना", "फल बनना"], a: 1 },
+      { q: "द्विनिषेचन किसमें पाया जाता है?", o: ["शैवाल", "कवक", "आवृतबीजी", "ब्रायोफाइट"], a: 2 }
+    ]
+  };
 
-// GET PAGE ELEMENTS
-const classList = document.getElementById("class-list");
-const classSelect = document.getElementById("classSelect");
-const subjectSelect = document.getElementById("subjectSelect");
-const chapterSearch = document.getElementById("chapterSearch");
-const chapterList = document.getElementById("chapterList");
+  let activeChapter = null;
+  let activeQuiz = [];
 
-const materialPanel = document.getElementById("materialPanel");
-const materialTitle = document.getElementById("materialTitle");
-const notesContent = document.getElementById("notesContent");
-
-const downloadNotes = document.getElementById("downloadNotes");
-const videoLink = document.getElementById("videoLink");
-const closeMaterial = document.getElementById("closeMaterial");
-
-const quizArea = document.getElementById("quizArea");
-const submitQuiz = document.getElementById("submitQuiz");
-const quizResult = document.getElementById("quizResult");
-
-let currentChapter = "";
-let currentSubject = "";
-let currentQuiz = [];
-
-// CREATE CLASS CARDS
-for (let i = 1; i <= 12; i++) {
-  const card = document.createElement("button");
-  card.type = "button";
-  card.className = "class-card";
-
-  const icon = document.createElement("span");
-  icon.textContent = "📚";
-
-  const name = document.createElement("div");
-  name.textContent = "Class " + i;
-
-  card.appendChild(icon);
-  card.appendChild(name);
-
-  card.addEventListener("click", function () {
-    classSelect.value = String(i);
-    updateSubjects();
-
-    document.getElementById("learning").scrollIntoView({
-      behavior: "smooth"
-    });
-  });
-
-  classList.appendChild(card);
-}
-
-// FILL CLASS DROPDOWN
-for (let i = 1; i <= 12; i++) {
-  const option = document.createElement("option");
-  option.value = String(i);
-  option.textContent = "Class " + i;
-  classSelect.appendChild(option);
-}
-
-// CLASS CHANGE
-classSelect.addEventListener("change", updateSubjects);
-
-function updateSubjects() {
-  const selectedClass = classSelect.value;
-
-  subjectSelect.innerHTML =
-    '<option value="">Choose Subject</option>';
-
-  subjectSelect.disabled = !selectedClass;
-  chapterSearch.disabled = true;
-  chapterSearch.value = "";
-
-  chapterList.innerHTML =
-    '<p class="empty-message">Choose a subject to see chapters.</p>';
-
-  closeStudyMaterial();
-
-  if (!selectedClass) return;
-
-  const classSubjects = subjects[selectedClass] || [];
-
-  classSubjects.forEach(function (subject) {
-    const option = document.createElement("option");
-    option.value = subject;
-    option.textContent = subject;
-    subjectSelect.appendChild(option);
-  });
-}
-
-// SUBJECT CHANGE
-subjectSelect.addEventListener("change", function () {
-  currentSubject = this.value;
-  chapterSearch.value = "";
-  chapterSearch.disabled = !currentSubject;
-
-  closeStudyMaterial();
-  showChapters();
-});
-
-// DISPLAY CHAPTERS
-function showChapters() {
-  chapterList.innerHTML = "";
-
-  if (!currentSubject) {
-    chapterList.innerHTML =
-      '<p class="empty-message">Choose a subject to see chapters.</p>';
-    return;
+  function clearMaterial() {
+    materialPanel.hidden = true;
+    activeChapter = null;
+    activeQuiz = [];
+    if (quizArea) quizArea.replaceChildren();
+    if (quizResult) quizResult.textContent = "";
+    if (submitQuiz) submitQuiz.hidden = true;
   }
 
-  const chapterData = chapters[currentSubject];
-
-  if (!chapterData) {
-    chapterList.innerHTML =
-      '<p class="empty-message">Chapter list will be added soon.</p>';
-    return;
-  }
-
-  const searchText = chapterSearch.value.trim().toLowerCase();
-
-  const filteredChapters = chapterData.filter(function (chapter) {
-    return chapter.toLowerCase().includes(searchText);
-  });
-
-  if (filteredChapters.length === 0) {
-    chapterList.innerHTML =
-      '<p class="empty-message">No matching chapter found.</p>';
-    return;
-  }
-
-  filteredChapters.forEach(function (chapter, index) {
-    const card = document.createElement("div");
-    card.className = "chapter-card";
-
-    const name = document.createElement("span");
-    name.textContent = (index + 1) + ". " + chapter;
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "Open Chapter";
-
-    button.addEventListener("click", function () {
-      openStudyMaterial(chapter);
-    });
-
-    card.appendChild(name);
-    card.appendChild(button);
-
-    chapterList.appendChild(card);
-  });
-}
-
-// CHAPTER SEARCH
-chapterSearch.addEventListener("input", showChapters);
-
-// OPEN CHAPTER MATERIAL
-function openStudyMaterial(chapter) {
-  currentChapter = chapter;
-
-  materialPanel.hidden = false;
-  materialTitle.textContent = chapter;
-
-  notesContent.innerHTML = "";
-  quizArea.innerHTML = "";
-  quizResult.textContent = "";
-
-  const notes = notesData[chapter];
-
-  if (notes) {
-    const intro = document.createElement("p");
-    intro.textContent = notes.introduction;
-    notesContent.appendChild(intro);
-
-    notes.topics.forEach(function (topic) {
-      const heading = document.createElement("h3");
-      heading.textContent = topic.heading;
-
-      const paragraph = document.createElement("p");
-      paragraph.textContent = topic.text;
-
-      notesContent.appendChild(heading);
-      notesContent.appendChild(paragraph);
-    });
-
-    const conclusionHeading = document.createElement("h3");
-    conclusionHeading.textContent = "Conclusion";
-
-    const conclusion = document.createElement("p");
-    conclusion.textContent = notes.conclusion;
-
-    notesContent.appendChild(conclusionHeading);
-    notesContent.appendChild(conclusion);
-
-  } else {
-    const message = document.createElement("p");
-    message.textContent =
-      "इस अध्याय की विस्तृत सामग्री अभी तैयार की जा रही है।";
-
-    notesContent.appendChild(message);
-  }
-
-  // QUIZ
-  currentQuiz = quizData[chapter] || [];
-
-  if (currentQuiz.length > 0) {
-    document.getElementById("quizIntro").textContent =
-      "Attempt all questions and submit your answers.";
-
-    currentQuiz.forEach(function (question, index) {
-      const box = document.createElement("div");
-      box.className = "question";
-
-      const title = document.createElement("p");
-      title.textContent = (index + 1) + ". " + question.question;
-      box.appendChild(title);
-
-      question.options.forEach(function (option, optionIndex) {
-        const label = document.createElement("label");
-
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = "question-" + index;
-        radio.value = optionIndex;
-
-        label.appendChild(radio);
-        label.appendChild(document.createTextNode(option));
-
-        box.appendChild(label);
+  function makeClassCards() {
+    if (!classList) return;
+    classList.replaceChildren();
+    for (let n = 1; n <= 12; n++) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "class-card";
+      card.innerHTML = "<span aria-hidden='true'>📚</span><div>कक्षा " + n + "</div>";
+      card.addEventListener("click", function () {
+        classSelect.value = String(n);
+        updateSubjects();
+        document.getElementById("learning").scrollIntoView({ behavior: "smooth" });
       });
-
-      quizArea.appendChild(box);
-    });
-
-    submitQuiz.hidden = false;
-
-  } else {
-    document.getElementById("quizIntro").textContent =
-      "इस अध्याय के अभ्यास प्रश्न अभी उपलब्ध नहीं हैं।";
-
-    submitQuiz.hidden = true;
+      classList.appendChild(card);
+    }
   }
 
-  materialPanel.scrollIntoView({ behavior: "smooth" });
-}
+  function fillClassOptions() {
+    if (!classSelect) return;
+    for (let n = 1; n <= 12; n++) {
+      const option = document.createElement("option");
+      option.value = String(n);
+      option.textContent = "कक्षा " + n;
+      classSelect.appendChild(option);
+    }
+  }
 
-// SUBMIT QUIZ
-submitQuiz.addEventListener("click", function () {
-  let score = 0;
-  let unanswered = 0;
+  function updateSubjects() {
+    const grade = Number(classSelect.value);
+    subjectSelect.replaceChildren(new Option("विषय चुनें", ""));
+    subjectSelect.disabled = !grade;
+    chapterSearch.disabled = true;
+    chapterSearch.value = "";
+    chapterList.replaceChildren();
+    clearMaterial();
 
-  currentQuiz.forEach(function (question, index) {
-    const selected = document.querySelector(
-      'input[name="question-' + index + '"]:checked'
-    );
-
-    if (!selected) {
-      unanswered++;
+    if (!grade) {
+      showMessage("अध्याय देखने के लिए पहले कक्षा चुनें।");
       return;
     }
-
-    if (Number(selected.value) === question.answer) {
-      score++;
+    (classSubjects[grade] || []).forEach(function (subject) {
+      subjectSelect.add(new Option(subject, subject));
+    });
+    if (grade !== 12) {
+      showMessage("कक्षा " + grade + " के नोट्स अभी इस वेबसाइट पर अपलोड नहीं हैं। आधिकारिक पुस्तक/पाठ्यक्रम देखने के लिए कक्षा 1–12 पोर्टल खोलें।");
+      addPortalLink();
+    } else {
+      showMessage("कक्षा 12 का विषय चुनें। यहाँ केवल अपलोड किए गए अध्याय दिखेंगे।");
     }
+  }
+
+  function showMessage(message) {
+    const p = document.createElement("p");
+    p.className = "empty-message";
+    p.textContent = message;
+    chapterList.appendChild(p);
+  }
+
+  function addPortalLink() {
+    const a = document.createElement("a");
+    a.href = "study-material/index.html";
+    a.className = "btn";
+    a.textContent = "RBSE कक्षा 1–12 पोर्टल खोलें";
+    chapterList.appendChild(a);
+  }
+
+  function showChapters() {
+    chapterList.replaceChildren();
+    const grade = Number(classSelect.value);
+    const subject = subjectSelect.value;
+    if (grade !== 12) {
+      showMessage("इस कक्षा के अध्यायवार नोट्स अभी उपलब्ध नहीं हैं।");
+      addPortalLink();
+      return;
+    }
+    const records = available[subject] || [];
+    const term = chapterSearch.value.trim().toLocaleLowerCase("hi");
+    const filtered = records.filter(x => x[0].toLocaleLowerCase("hi").includes(term));
+    if (!filtered.length) {
+      showMessage("इस खोज से मेल खाता उपलब्ध अध्याय नहीं मिला।");
+      return;
+    }
+    filtered.forEach(function (record, i) {
+      const card = document.createElement("div");
+      card.className = "chapter-card";
+      const name = document.createElement("span");
+      name.textContent = (i + 1) + ". " + record[0];
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "नोट्स पढ़ें";
+      button.addEventListener("click", function () {
+        window.location.href = "study-material/class12/viewer.html?file=" + encodeURIComponent(record[1]);
+      });
+      card.append(name, button);
+      chapterList.appendChild(card);
+    });
+    const link = document.createElement("p");
+    link.innerHTML = "<a href='study-material/class12/index.html'>कक्षा 12 की पूरी उपलब्ध नोट्स सूची देखें</a>";
+    chapterList.appendChild(link);
+  }
+
+  function openQuiz(chapter) {
+    activeQuiz = quizData[chapter] || [];
+    quizArea.replaceChildren();
+    quizResult.textContent = "";
+    if (!activeQuiz.length) {
+      quizIntro.textContent = "इस अध्याय का ऑनलाइन टेस्ट अभी उपलब्ध नहीं है।";
+      submitQuiz.hidden = true;
+      return;
+    }
+    quizIntro.textContent = "सभी प्रश्न हल करके Submit Quiz दबाएँ।";
+    activeQuiz.forEach(function (q, i) {
+      const box = document.createElement("fieldset");
+      box.className = "question";
+      const legend = document.createElement("legend");
+      legend.textContent = (i + 1) + ". " + q.q;
+      box.appendChild(legend);
+      q.o.forEach(function (option, j) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "quiz-" + i;
+        input.value = String(j);
+        label.append(input, document.createTextNode(" " + option));
+        box.appendChild(label);
+      });
+      quizArea.appendChild(box);
+    });
+    submitQuiz.hidden = false;
+  }
+
+  if (subjectSelect) {
+    subjectSelect.addEventListener("change", function () {
+      chapterSearch.value = "";
+      chapterSearch.disabled = !this.value;
+      clearMaterial();
+      showChapters();
+    });
+  }
+  if (classSelect) classSelect.addEventListener("change", updateSubjects);
+  if (chapterSearch) chapterSearch.addEventListener("input", showChapters);
+
+  if (submitQuiz) submitQuiz.addEventListener("click", function () {
+    let score = 0;
+    let missing = false;
+    activeQuiz.forEach(function (q, i) {
+      const selected = document.querySelector('input[name="quiz-' + i + '"]:checked');
+      if (!selected) missing = true;
+      else if (Number(selected.value) === q.a) score++;
+    });
+    quizResult.textContent = missing ? "पहले सभी प्रश्नों के उत्तर चुनें।" : "आपका स्कोर: " + score + " / " + activeQuiz.length;
   });
 
-  if (unanswered > 0) {
-    quizResult.textContent =
-      "Please answer all questions before submitting.";
-    return;
-  }
+  if (downloadNotes) downloadNotes.addEventListener("click", function () {
+    window.print();
+  });
+  if (videoLink) videoLink.addEventListener("click", function () {
+    if (!activeChapter) return;
+    const query = encodeURIComponent(activeChapter + " RBSE Class 12 " + (subjectSelect.value || "") + " Hindi");
+    window.open("https://www.youtube.com/results?search_query=" + query, "_blank", "noopener,noreferrer");
+  });
+  if (closeMaterial) closeMaterial.addEventListener("click", clearMaterial);
 
-  quizResult.textContent =
-    "Your Score: " + score + " / " + currentQuiz.length;
-});
-
-// DOWNLOAD NOTES AS PDF
-// Creates a printable PDF using the browser's Print / Save as PDF.
-downloadNotes.addEventListener("click", function () {
-  const notes = notesData[currentChapter];
-
-  if (!notes) {
-    alert("Notes PDF is not available for this chapter yet.");
-    return;
-  }
-
-  const printableText = [
-    "SEKHAWATI EDUCATION HUB",
-    currentChapter,
-    "",
-    notes.introduction,
-    "",
-    ...notes.topics.flatMap(function (topic) {
-      return [topic.heading, topic.text, ""];
-    }),
-    "Conclusion",
-    notes.conclusion
-  ].join("\n");
-
-  const printWindow = window.open("", "_blank");
-
-  if (!printWindow) {
-    alert("Please allow pop-ups to print or save the notes.");
-    return;
-  }
-
-  const safeText = printableText
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-
-  printWindow.document.write(`
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <title>${currentChapter} - Notes</title>
-      <style>
-        body {
-          font-family: Arial, sans-serif;
-          padding: 35px;
-          line-height: 1.7;
-          white-space: pre-wrap;
-        }
-        h1 { color: #173b72; }
-      </style>
-    </head>
-    <body>
-      <h1>Sekhawati Education Hub</h1>
-      <pre>${safeText}</pre>
-      <script>
-        window.onload = function () {
-          window.print();
-        };
-      <\/script>
-    </body>
-    </html>
-  `);
-
-  printWindow.document.close();
-});
-
-// FIND VIDEO LECTURE ON YOUTUBE
-videoLink.addEventListener("click", function () {
-  const query = encodeURIComponent(
-    currentChapter + " Class 12 " + currentSubject + " lesson"
-  );
-
-  window.open(
-    "https://www.youtube.com/results?search_query=" + query,
-    "_blank",
-    "noopener"
-  );
-});
-
-// CLOSE MATERIAL
-closeMaterial.addEventListener("click", closeStudyMaterial);
-
-function closeStudyMaterial() {
-  materialPanel.hidden = true;
-  currentChapter = "";
-  currentQuiz = [];
-  quizArea.innerHTML = "";
-  quizResult.textContent = "";
-  submitQuiz.hidden = true;
-}
+  makeClassCards();
+  fillClassOptions();
+  showMessage("अध्याय देखने के लिए पहले कक्षा चुनें।");
+})();
