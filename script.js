@@ -93,6 +93,10 @@
       card.className = "class-card";
       card.innerHTML = "<span aria-hidden='true'>📚</span><div>कक्षा " + n + "</div>";
       card.addEventListener("click", function () {
+        if (n === 12) {
+          window.location.href = "study-material/class12/index.html";
+          return;
+        }
         classSelect.value = String(n);
         updateSubjects();
         document.getElementById("learning").scrollIntoView({ behavior: "smooth" });
