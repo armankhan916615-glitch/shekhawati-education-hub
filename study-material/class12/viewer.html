@@ -1,32 +1,127 @@
 <!DOCTYPE html>
 <html lang="hi"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>अध्याय नोट्स | Sekhawati Education Hub</title>
+<title>अध्याय नोट्स और टेस्ट | Sekhawati Education Hub</title>
 <style>
 :root{--navy:#173b72;--orange:#e58a24;--ink:#202b3c;--muted:#64748b;--bg:#f3f6fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari",Arial,sans-serif;line-height:1.85}
 .top{background:var(--navy);color:white;padding:18px max(20px,calc((100% - 920px)/2))}.top a{color:#ffd08e;text-decoration:none;font-weight:700}.top h1{font-size:clamp(22px,4vw,32px);line-height:1.4;margin:12px 0 4px}.top p{margin:0;color:#e3ebf8}
-main{max-width:920px;margin:24px auto;padding:0 16px}.paper{background:white;padding:clamp(20px,5vw,48px);border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 8px 28px #173b7210}
+main{max-width:920px;margin:24px auto;padding:0 16px}.paper,.test{background:white;padding:clamp(20px,5vw,42px);border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 8px 28px #173b7210;margin-bottom:20px}
 #content h1,#content h2,#content h3{color:var(--navy);line-height:1.5;margin-top:1.5em}#content h1{font-size:2rem;border-bottom:2px solid #e8edf5;padding-bottom:12px;margin-top:0}#content h2{font-size:1.45rem;border-left:4px solid var(--orange);padding-left:12px}#content h3{font-size:1.15rem}#content p{margin:12px 0}#content li{margin:7px 0}#content blockquote{background:#fff7e9;border-left:4px solid var(--orange);padding:10px 18px;margin:18px 0}#content code{background:#eef2f8;padding:2px 6px;border-radius:5px}#content pre{overflow:auto;background:#17233d;color:white;padding:16px;border-radius:9px}#content table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}#content th,#content td{border:1px solid #dbe3ef;padding:9px;text-align:left}#content th{background:#eef3fa}#content img{max-width:100%}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.actions button{border:0;border-radius:8px;padding:10px 16px;background:var(--navy);color:white;font-weight:700;cursor:pointer}.actions button:last-child{background:var(--orange)}.status{color:var(--muted);text-align:center;padding:32px}
-@media print{body{background:white}.top,.actions{display:none}main{margin:0;max-width:none;padding:0}.paper{box-shadow:none;border:0;padding:0}#content h2{break-after:avoid}#content p,#content li{orphans:3;widows:3}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.actions button,.test button{border:0;border-radius:8px;padding:10px 16px;background:var(--navy);color:white;font-weight:700;cursor:pointer}.actions button:last-child{background:var(--orange)}.status{color:var(--muted);text-align:center;padding:32px}
+.test h2{color:var(--navy);margin-top:0}.question{border:1px solid #dbe3ef;border-radius:10px;padding:14px 16px;margin:14px 0}.question legend{font-weight:700;padding:0 6px}.question label{display:block;padding:5px 0;cursor:pointer}.question input{margin-right:8px}.result{font-weight:700;margin-top:14px;padding:12px;border-radius:8px;background:#eef4ff}.muted{color:var(--muted);font-size:14px}
+@media print{body{background:white}.top,.actions,.test{display:none!important}main{margin:0;max-width:none;padding:0}.paper{box-shadow:none;border:0;padding:0}#content h2{break-after:avoid}#content p,#content li{orphans:3;widows:3}}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head><body><header class="top"><a href="index.html">← कक्षा 12 नोट्स पुस्तकालय</a><h1 id="title">अध्याय नोट्स</h1><p>Sekhawati Education Hub · RBSE कक्षा 12</p></header>
-<main><div class="actions"><button onclick="window.print()">Print / Save as PDF</button><button onclick="location.href='index.html'">विषय सूची</button></div><article class="paper"><div id="content" class="status">नोट्स लोड हो रहे हैं…</div></article></main>
+<main><div class="actions"><button onclick="window.print()">नोट्स PDF में सेव करें</button><button onclick="document.getElementById('chapter-test').scrollIntoView({behavior:'smooth'})">अध्याय टेस्ट दें</button><button onclick="location.href='index.html'">विषय सूची</button></div><article class="paper"><div id="content" class="status">नोट्स लोड हो रहे हैं…</div></article>
+<section class="test" id="chapter-test"><h2>अध्याय अभ्यास टेस्ट</h2><p id="test-status" class="muted">नोट्स खुलने के बाद टेस्ट चुनें।</p><div id="test-questions"></div><button id="submit-test" type="button" hidden>टेस्ट जमा करें</button><div id="test-result" aria-live="polite"></div></section></main>
 <script>
-(async function(){
- const target=document.getElementById('content'), heading=document.getElementById('title');
- const file=new URLSearchParams(location.search).get('file')||'';
- if(!/^(physics|chemistry|biology|english|hindi)\/[-a-z0-9]+\.md$/i.test(file)){target.textContent='अध्याय फ़ाइल का पता सही नहीं है।';return;}
- try{
-  const response=await fetch(file);if(!response.ok)throw new Error('फ़ाइल लोड नहीं हुई ('+response.status+')');
-  const markdown=await response.text();if(!window.marked)throw new Error('नोट्स रेंडरर लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।');
-  target.className='';target.innerHTML=marked.parse(markdown);
-  const first=target.querySelector('h1');if(first)heading.textContent=first.textContent;
-  document.title=(first?first.textContent:'अध्याय नोट्स')+' | Sekhawati Education Hub';
-  if(window.MathJax&&window.MathJax.typesetPromise)await MathJax.typesetPromise([target]);
- }catch(error){target.className='status';target.textContent='नोट्स अभी नहीं खुल पाए: '+error.message;}
+const tests={
+"physics/chapter-01-electric-charges-fields-hi.md":[
+["विद्युत आवेश का SI मात्रक क्या है?",["वोल्ट","कूलॉम","न्यूटन","फैरड"],1],
+["इलेक्ट्रॉन पर किस प्रकार का आवेश होता है?",["धनात्मक","ऋणात्मक","शून्य","परिवर्तनीय"],1],
+["आवेश का क्वांटीकरण किस सूत्र से व्यक्त होता है?",["q=ne","F=ma","V=IR","P=VI"],0],
+["विद्युत क्षेत्र की परिभाषा क्या है?",["ऊर्जा/समय","बल/इकाई परीक्षण आवेश","कार्य/दूरी","आवेश/समय"],1],
+["विद्युत क्षेत्र रेखाएँ किस आवेश से निकलती हैं?",["ऋणात्मक","धनात्मक","न्यूट्रॉन","दोनों से समाप्त"],1]],
+"physics/chapter-02-electrostatic-potential-capacitance-hi.md":[
+["विद्युत विभव का SI मात्रक है—",["कूलॉम","वोल्ट","फैरड","ओम"],1],
+["समविभव पृष्ठ पर आवेश को ले जाने में कार्य होता है—",["अधिकतम","न्यूनतम","शून्य","अनंत"],2],
+["धारिता का सूत्र है—",["C=Q/V","C=V/Q","C=QV","C=Q+V"],0],
+["समांतर प्लेट संधारित्र की धारिता किसके व्युत्क्रमानुपाती है?",["क्षेत्रफल","प्लेटों की दूरी","परावैद्युतांक","आवेश"],1],
+["संधारित्र में संचित ऊर्जा का एक सही सूत्र है—",["CV","½CV²","C/V","2CV²"],1]],
+"physics/chapter-03-current-electricity-hi.md":[
+["विद्युत धारा की SI इकाई है—",["वोल्ट","एम्पियर","ओम","वाट"],1],
+["ओम का नियम है—",["V=IR","P=I/R","R=VI","I=VR"],0],
+["प्रतिरोधकता की SI इकाई है—",["ओम","ओम-मीटर","एम्पियर","वोल्ट/मीटर"],1],
+["श्रेणीक्रम में प्रतिरोधों का तुल्य प्रतिरोध—",["R1R2","R1+R2+…","हमेशा शून्य","सबसे छोटे से कम"],1],
+["किर्चॉफ का संधि नियम किस संरक्षण पर आधारित है?",["ऊर्जा","आवेश","द्रव्यमान","संवेग"],1]],
+"chemistry/chapter-01-solutions-hi.md":[
+["विलयन किस प्रकार का मिश्रण है?",["विषमांगी","समांगी","शुद्ध तत्व","निलंबन"],1],
+["मोलरता की इकाई है—",["mol kg⁻¹","mol L⁻¹","g mol⁻¹","kg mol⁻¹"],1],
+["राउल्ट का नियम किससे संबंधित है?",["वाष्प दाब","विद्युत धारा","अभिक्रिया वेग","pH"],0],
+["परासरण में विलायक का प्रवाह होता है—",["अधिक सांद्र से कम सांद्र विलयन की ओर","कम विलेय सांद्रता से अधिक विलेय सांद्रता की ओर अर्धपारगम्य झिल्ली से","केवल गैस में","बिना झिल्ली"],1],
+["अणुसंख्य गुणधर्म निर्भर करते हैं—",["विलेय कणों की संख्या पर","विलेय के रंग पर","पात्र के आकार पर","केवल ताप पर"],0]],
+"chemistry/chapter-02-electrochemistry-hi.md":[
+["विद्युत-रासायनिक सेल में रासायनिक ऊर्जा बदलती है—",["ऊष्मा में","विद्युत ऊर्जा में","प्रकाश में","ध्वनि में"],1],
+["ऑक्सीकरण की आधुनिक परिभाषा है—",["इलेक्ट्रॉन ग्रहण","इलेक्ट्रॉन त्याग","प्रोटॉन ग्रहण","न्यूट्रॉन त्याग"],1],
+["विद्युत चालकता का SI मात्रक है—",["S m⁻¹","Ω m","V","C"],0],
+["फैराडे नियतांक लगभग किसके बराबर है?",["96500 C mol⁻¹","6.02×10²³ C","9.8 m s⁻²","8.314 J mol⁻¹ K⁻¹"],0],
+["गैल्वैनिक सेल में ऐनोड पर होता है—",["अपचयन","ऑक्सीकरण","उदासीनीकरण","अवक्षेपण हमेशा"],1]],
+"chemistry/chapter-03-chemical-kinetics-hi.md":[
+["अभिक्रिया की दर किससे व्यक्त होती है?",["सांद्रता में परिवर्तन/समय","द्रव्यमान×आयतन","ताप/दाब","आवेश/समय"],0],
+["प्रथम कोटि अभिक्रिया के वेग स्थिरांक की इकाई है—",["mol L⁻¹ s⁻¹","s⁻¹","L mol⁻¹ s⁻¹","mol² L⁻²"],1],
+["अर्ध-आयु का अर्थ है—",["पूरा पदार्थ समाप्त","आधी अभिकारक मात्रा का शेष रहना","दोगुना वेग","ताप आधा होना"],1],
+["उत्प्रेरक सामान्यतः क्या करता है?",["सक्रियण ऊर्जा घटाता है","संतुलन स्थिरांक बदलता है","अभिकारक खत्म करता है","ताप हमेशा बढ़ाता है"],0],
+["वेग नियम में कोटि निर्धारित होती है—",["संतुलित समीकरण के गुणांकों से हमेशा","प्रयोग द्वारा","केवल ताप से","केवल दाब से"],1]],
+"biology/chapter-01-sexual-reproduction-hi.md":[
+["फूल का नर जनन भाग है—",["स्त्रीकेसर","पुंकेसर","अंडाशय","वर्तिकाग्र"],1],
+["परागकण कहाँ बनते हैं?",["बीजांड","परागकोश","वर्तिका","अंडाशय"],1],
+["बीजांड पाए जाते हैं—",["अंडाशय में","परागकोश में","पंखुड़ी में","बाह्यदल में"],0],
+["परागण किसे कहते हैं?",["युग्मक संलयन","परागकण का वर्तिकाग्र तक पहुँचना","बीज बनना","फल पकना"],1],
+["द्विनिषेचन किस समूह की विशेषता है?",["कवक","आवृतबीजी","शैवाल","ब्रायोफाइट"],1]],
+"biology/chapter-02-human-reproduction-hi.md":[
+["मानव में निषेचन सामान्यतः कहाँ होता है?",["गर्भाशय","अंडवाहिनी","योनि","अंडाशय"],1],
+["शुक्राणु का निर्माण कहाँ होता है?",["वृषण","प्रोस्टेट","मूत्राशय","अग्न्याशय"],0],
+["मानव में गर्भावस्था का सामान्य काल लगभग है—",[" तीन माह","छह माह","नौ माह","बारह माह"],2],
+["अंडोत्सर्ग में क्या मुक्त होता है?",["शुक्राणु","द्वितीयक अंडक","युग्मनज","भ्रूण"],1],
+["अपरा का प्रमुख कार्य है—",["माता और भ्रूण के बीच पदार्थों का आदान-प्रदान","पाचन","ध्वनि निर्माण","हड्डी बनाना"],0]],
+"biology/chapter-03-reproductive-health-hi.md":[
+["प्रजनन स्वास्थ्य का अर्थ है—",["केवल रोग का अभाव","प्रजनन से जुड़े शारीरिक, भावनात्मक और सामाजिक कल्याण की अवस्था","केवल जनसंख्या वृद्धि","केवल गर्भधारण"],1],
+["गर्भनिरोधक उपायों का एक उद्देश्य है—",["अनियोजित गर्भधारण रोकना","रक्त समूह बदलना","ऊँचाई बढ़ाना","दृष्टि सुधारना"],0],
+["IVF का पूरा नाम है—",["In vitro fertilisation","Internal viral function","In vivo filtration","In vitro fixation"],0],
+["यौन-संचारित संक्रमणों की रोकथाम में उपयोगी है—",["सुरक्षित व्यवहार और सही जानकारी","दवा स्वयं लेना","लक्षण छिपाना","जाँच टालना"],0],
+["एम्नियोसेंटेसिस का दुरुपयोग किसलिए प्रतिबंधित है?",["लिंग चयन","रक्त जाँच","रक्तचाप मापन","टीकाकरण"],0]],
+"english/chapter-01-the-last-lesson-hi-en.md":[
+["Who is the author of 'The Last Lesson'?",["Alphonse Daudet","William Douglas","Anees Jung","Louis Fischer"],0],
+["Who is the narrator of the story?",["Franz","M. Hamel","Wachter","Old Hauser"],0],
+["What subject was the last lesson about?",["Mathematics","French","History","Science"],1],
+["Why was the lesson called the last lesson?",["School closed forever","An order made German the language in schools of Alsace and Lorraine","Teacher retired","It was a holiday"],1],
+["What did M. Hamel ask people to value?",["Their language","Their uniforms","Their money","Their games"],0]],
+"english/chapter-02-lost-spring-hi-en.md":[
+["Who wrote 'Lost Spring'?",["Anees Jung","Alphonse Daudet","William O. Douglas","Kamala Das"],0],
+["What work does Saheb do initially?",["Ragpicking","Teaching","Driving","Farming"],0],
+["Where does Mukesh live?",["Seemapuri","Firozabad","Delhi cantonment","Lucknow"],1],
+["What does Mukesh want to become?",["A teacher","A motor mechanic","A doctor","A shopkeeper"],1],
+["What is a central theme of the chapter?",["Child labour and poverty","Space travel","War","Sports"],0]],
+"english/chapter-03-deep-water-hi-en.md":[
+["Who wrote 'Deep Water'?",["William O. Douglas","Anees Jung","Alphonse Daudet","Louis Fischer"],0],
+["What fear did Douglas develop?",["Heights","Water","Darkness","Fire"],1],
+["Where did the major pool incident take place?",["YMCA pool","A river in India","A school pond","The sea"],0],
+["Who helped Douglas learn swimming?",["A trained instructor","His brother","A lifeguard only","A school friend"],0],
+["What is the central message?",["Fear can be overcome through effort and training","Never learn new skills","Avoid all challenges","Luck solves everything"],0]],
+"hindi/chapter-01-aroh-aatmparichay-hi.md":[
+["‘आत्मपरिचय’ के कवि कौन हैं?",["हरिवंश राय बच्चन","नागार्जुन","कुँवर नारायण","आलोक धन्वा"],0],
+["कविता का प्रमुख स्वर है—",["आत्मविश्लेषण और जीवन-दृष्टि","युद्ध वर्णन","प्रकृति विज्ञान","ऐतिहासिक विवरण"],0],
+["कविता में कवि किसका परिचय देता है?",["केवल बाहरी रूप","अपने मन, विचार और भावनाओं का","किसी राजा का","किसी नगर का"],1],
+["कविता की शैली मुख्यतः है—",["आत्मकथात्मक और गीतात्मक","नाटकीय संवाद","वैज्ञानिक","पत्रात्मक"],0],
+["कविता में प्रमुख भावों में शामिल है—",["प्रेम और संवेदना","केवल क्रोध","व्यापार","युद्ध"],0]],
+"hindi/chapter-02-aroh-ek-geet-hi.md":[
+["‘एक गीत’ कविता में प्रमुख अनुभूति है—",["समय के बीतने और प्रिय तक पहुँचने की आकांक्षा","युद्ध का उत्साह","कृषि का वर्णन","वैज्ञानिक खोज"],0],
+["कविता में दिन ढलने का संकेत किससे जुड़ा है?",["समय कम होने की अनुभूति","वर्षा ऋतु","फसल कटाई","खेल शुरू होना"],0],
+["कविता का स्वर कैसा है?",["गीतात्मक","वैज्ञानिक","कानूनी","व्यंग्यात्मक नाटक"],0],
+["कविता में प्रतीक्षा किस भाव को व्यक्त करती है?",["आकांक्षा और लगाव","उदासीनता","क्रोध","घमंड"],0],
+["पंक्ति-आधारित व्याख्या के लिए क्या पढ़ना चाहिए?",["मूल पाठ्यपुस्तक","केवल शीर्षक","केवल प्रश्नपत्र","कोई भी वेबसाइट"],0]],
+"hindi/chapter-03-aroh-patjhad-mein-tooti-pattiyan-hi.md":[
+["‘पतझर में टूटी पत्तियाँ’ किस प्रकार की रचना है?",["गद्य पाठ","कविता","नाटक","जीवनी"],0],
+["इस नोट्स फ़ाइल के अनुसार पाठ किससे जुड़े विचार रखता है?",["जीवन, व्यवहार और मानवीय मूल्य","केवल गणित","खेल नियम","भूगोल"],0],
+["शीर्षक में पतझर किसका संकेत हो सकता है?",["परिवर्तन","स्थिरता","गणना","यात्रा"],0],
+["अच्छे उत्तर में क्या शामिल होना चाहिए?",["प्रसंग, मुख्य विचार और सीख","केवल एक शब्द","केवल शीर्षक","असंबंधित उदाहरण"],0],
+["इस नोट्स के साथ किसे पढ़ना जरूरी बताया गया है?",["पाठ्यपुस्तक का मूल पाठ","केवल सारांश","केवल शब्दकोश","कोई भी उपन्यास"],0]]
+};
+(function(){
+const target=document.getElementById('content'),heading=document.getElementById('title'),status=document.getElementById('test-status'),area=document.getElementById('test-questions'),submit=document.getElementById('submit-test'),result=document.getElementById('test-result');
+const file=new URLSearchParams(location.search).get('file')||'';
+if(!/^(physics|chemistry|biology|english|hindi)\/[-a-z0-9]+\.md$/i.test(file)){target.textContent='अध्याय फ़ाइल का पता सही नहीं है।';status.textContent='सही अध्याय नहीं चुना गया।';return;}
+function buildTest(){
+ const qs=tests[file]||[];area.replaceChildren();
+ if(!qs.length){status.textContent='इस अध्याय का टेस्ट अभी उपलब्ध नहीं है।';return;}
+ status.textContent='5 बहुविकल्पीय प्रश्न · सभी उत्तर चुनकर टेस्ट जमा करें।';
+ qs.forEach((q,i)=>{const box=document.createElement('fieldset');box.className='question';const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q[0];box.appendChild(legend);q[1].forEach((option,j)=>{const label=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=String(j);label.append(input,document.createTextNode(option));box.appendChild(label);});area.appendChild(box);});
+ submit.hidden=false;
+}
+submit.addEventListener('click',()=>{const qs=tests[file]||[];let score=0,missing=false;qs.forEach((q,i)=>{const chosen=area.querySelector('input[name="q'+i+'"]:checked');if(!chosen)missing=true;else if(Number(chosen.value)===q[2])score++;});if(missing){result.className='result';result.textContent='कृपया सभी प्रश्नों के उत्तर चुनें।';return;}result.className='result';result.textContent='आपका स्कोर: '+score+' / '+qs.length+' ('+Math.round(score/qs.length*100)+'%)';});
+(async()=>{try{const response=await fetch(file);if(!response.ok)throw new Error('फ़ाइल लोड नहीं हुई ('+response.status+')');const markdown=await response.text();if(!window.marked)throw new Error('नोट्स रेंडरर लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।');target.className='';target.innerHTML=marked.parse(markdown);const first=target.querySelector('h1');if(first)heading.textContent=first.textContent;document.title=(first?first.textContent:'अध्याय नोट्स')+' | Sekhawati Education Hub';if(window.MathJax&&MathJax.typesetPromise)await MathJax.typesetPromise([target]);buildTest();}catch(error){target.className='status';target.textContent='नोट्स अभी नहीं खुल पाए: '+error.message;status.textContent='टेस्ट लोड नहीं हुआ।';}})();
 })();
 </script></body></html>
