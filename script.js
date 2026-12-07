@@ -92,38 +92,38 @@ const chapters = {
 const notesData = {
   "Sexual Reproduction in Flowering Plants": {
     introduction:
-      "Sexual reproduction in flowering plants involves the formation of male and female gametes and their fusion to form a zygote.",
+      "पुष्पी पौधों में लैंगिक जनन वह प्रक्रिया है जिसमें नर और मादा युग्मक बनते हैं तथा उनके संलयन से युग्मनज (zygote) बनता है।",
 
     topics: [
       {
         heading: "1. Flower",
         text:
-          "A flower is the reproductive structure of angiosperms. It contains reproductive organs called stamens and pistils."
+          "फूल आवृतबीजी पौधों का जनन अंग है। इसके प्रमुख जनन भाग पुंकेसर (stamen) और स्त्रीकेसर (pistil) होते हैं।"
       },
       {
         heading: "2. Stamen",
         text:
-          "The stamen is the male reproductive part of a flower. It consists of anther and filament. The anther produces pollen grains."
+          "पुंकेसर फूल का नर जनन भाग है। इसके दो मुख्य भाग होते हैं—परागकोश (anther) और तंतु (filament)। परागकोश में परागकण बनते हैं।"
       },
       {
         heading: "3. Pistil",
         text:
-          "The pistil is the female reproductive part. It consists of stigma, style and ovary. The ovary contains ovules."
+          "स्त्रीकेसर फूल का मादा जनन भाग है। इसके तीन भाग हैं—वर्तिकाग्र (stigma), वर्तिका (style) और अंडाशय (ovary)। अंडाशय में बीजांड पाए जाते हैं।"
       },
       {
         heading: "4. Pollination",
         text:
-          "Pollination is the transfer of pollen grains from the anther to the stigma. It may be self-pollination or cross-pollination."
+          "परागण वह प्रक्रिया है जिसमें परागकण परागकोश से वर्तिकाग्र तक पहुँचते हैं। यह स्वपरागण या परपरागण हो सकता है।"
       },
       {
         heading: "5. Fertilisation",
         text:
-          "Fertilisation is the fusion of male and female gametes. In flowering plants, double fertilisation involves syngamy and triple fusion."
+          "निषेचन नर और मादा युग्मकों का संलयन है। आवृतबीजी पौधों में द्विनिषेचन होता है, जिसमें युग्मक-संलयन (syngamy) और त्रिसंलयन (triple fusion) शामिल हैं।"
       }
     ],
 
     conclusion:
-      "After fertilisation, the ovule develops into a seed and the ovary generally develops into a fruit."
+      "निषेचन के बाद सामान्यतः बीजांड बीज में तथा अंडाशय फल में विकसित होता है।"
   }
 };
 
@@ -131,22 +131,22 @@ const notesData = {
 const quizData = {
   "Sexual Reproduction in Flowering Plants": [
     {
-      question: "Which is the male reproductive part of a flower?",
-      options: ["Pistil", "Stamen", "Ovary", "Stigma"],
+      question: "फूल का नर जनन भाग कौन-सा है?",
+      options: ["स्त्रीकेसर", "पुंकेसर", "अंडाशय", "वर्तिकाग्र"],
       answer: 1
     },
     {
-      question: "Which part of the flower receives pollen grains?",
-      options: ["Anther", "Filament", "Stigma", "Ovule"],
+      question: "फूल का कौन-सा भाग परागकण ग्रहण करता है?",
+      options: ["परागकोश", "तंतु", "वर्तिकाग्र", "बीजांड"],
       answer: 2
     },
     {
-      question: "Where are ovules present?",
-      options: ["Anther", "Ovary", "Petal", "Sepal"],
+      question: "बीजांड कहाँ पाए जाते हैं?",
+      options: ["परागकोश", "अंडाशय", "पंखुड़ी", "बाह्यदल"],
       answer: 1
     },
     {
-      question: "What is pollination?",
+      question: "परागण किसे कहते हैं?",
       options: [
         "Fusion of gametes",
         "Formation of seeds",
@@ -156,7 +156,7 @@ const quizData = {
       answer: 2
     },
     {
-      question: "Double fertilisation is characteristic of:",
+      question: "द्विनिषेचन किसमें पाया जाता है?",
       options: [
         "Algae",
         "Fungi",
@@ -362,7 +362,7 @@ function openStudyMaterial(chapter) {
   } else {
     const message = document.createElement("p");
     message.textContent =
-      "Notes for this chapter have not been uploaded yet. Please check back later.";
+      "इस अध्याय की विस्तृत सामग्री अभी तैयार की जा रही है।";
 
     notesContent.appendChild(message);
   }
@@ -403,7 +403,7 @@ function openStudyMaterial(chapter) {
 
   } else {
     document.getElementById("quizIntro").textContent =
-      "Practice questions for this chapter will be added soon.";
+      "इस अध्याय के अभ्यास प्रश्न अभी उपलब्ध नहीं हैं।";
 
     submitQuiz.hidden = true;
   }
