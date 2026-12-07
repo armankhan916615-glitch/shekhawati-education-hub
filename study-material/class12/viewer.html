@@ -18,6 +18,7 @@ main{max-width:920px;margin:24px auto;padding:0 16px}.paper,.test{background:whi
 <main><div class="actions"><button onclick="window.print()">नोट्स PDF में सेव करें</button><button onclick="document.getElementById('chapter-test').scrollIntoView({behavior:'smooth'})">अध्याय टेस्ट दें</button><button onclick="location.href='index.html'">विषय सूची</button></div><article class="paper"><div id="content" class="status">नोट्स लोड हो रहे हैं…</div></article>
 <section class="test" id="chapter-test"><h2>अध्याय अभ्यास टेस्ट</h2><p id="test-status" class="muted">नोट्स खुलने के बाद टेस्ट चुनें।</p><div id="test-questions"></div><button id="submit-test" type="button" hidden>टेस्ट जमा करें</button><div id="test-result" aria-live="polite"></div></section></main>
 <script>
+const tests = {
 "hindi/chapter-04-aroh-bhaktin-hi.md":[
 ["‘भक्तिन’ की लेखिका कौन हैं?",["महादेवी वर्मा","मन्नू भंडारी","कृष्णा सोबती","रज़िया सज्जाद ज़हीर"],0],
 ["भक्तिन के व्यक्तित्व की प्रमुख विशेषता है—",["परिश्रम और स्वाभिमान","आलस्य","अहंकार","कायरता"],0],
