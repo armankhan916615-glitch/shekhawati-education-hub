@@ -5,13 +5,13 @@
 
 | विषय | अध्याय / पाठ |
 |---|---|
-| भौतिक विज्ञान | [अध्याय 1 – विद्युत आवेश तथा क्षेत्र](physics/chapter-01-electric-charges-fields-hi.md); [अध्याय 2 – स्थिरवैद्युत विभव तथा धारिता](physics/chapter-02-electrostatic-potential-capacitance-hi.md) |
-| रसायन विज्ञान | [अध्याय 1 – विलयन](chemistry/chapter-01-solutions-hi.md); [अध्याय 2 – विद्युत रसायन](chemistry/chapter-02-electrochemistry-hi.md) |
-| जीव विज्ञान | [अध्याय 1 – पुष्पी पौधों में लैंगिक जनन](biology/chapter-01-sexual-reproduction-hi.md); [अध्याय 2 – मानव जनन](biology/chapter-02-human-reproduction-hi.md) |
-| अंग्रेज़ी | [Flamingo – The Last Lesson](english/chapter-01-the-last-lesson-hi-en.md); [Flamingo – Lost Spring](english/chapter-02-lost-spring-hi-en.md) |
-| हिंदी | [आरोह – आत्मपरिचय](hindi/chapter-01-aroh-aatmparichay-hi.md); [आरोह – एक गीत](hindi/chapter-02-aroh-ek-geet-hi.md) |
+| भौतिक विज्ञान | [अध्याय 1 – विद्युत आवेश तथा क्षेत्र](physics/chapter-01-electric-charges-fields-hi.md); [अध्याय 2 – स्थिरवैद्युत विभव तथा धारिता](physics/chapter-02-electrostatic-potential-capacitance-hi.md); [अध्याय 3 – विद्युत धारा](physics/chapter-03-current-electricity-hi.md) |
+| रसायन विज्ञान | [अध्याय 1 – विलयन](chemistry/chapter-01-solutions-hi.md); [अध्याय 2 – विद्युत रसायन](chemistry/chapter-02-electrochemistry-hi.md); [अध्याय 3 – रासायनिक बलगतिकी](chemistry/chapter-03-chemical-kinetics-hi.md) |
+| जीव विज्ञान | [अध्याय 1 – पुष्पी पौधों में लैंगिक जनन](biology/chapter-01-sexual-reproduction-hi.md); [अध्याय 2 – मानव जनन](biology/chapter-02-human-reproduction-hi.md); [अध्याय 3 – जनन स्वास्थ्य](biology/chapter-03-reproductive-health-hi.md) |
+| अंग्रेज़ी | [Flamingo – The Last Lesson](english/chapter-01-the-last-lesson-hi-en.md); [Flamingo – Lost Spring](english/chapter-02-lost-spring-hi-en.md); [Flamingo – Deep Water](english/chapter-03-deep-water-hi-en.md) |
+| हिंदी | [आरोह – आत्मपरिचय](hindi/chapter-01-aroh-aatmparichay-hi.md); [आरोह – एक गीत](hindi/chapter-02-aroh-ek-geet-hi.md); [आरोह – पतझर में टूटी पत्तियाँ](hindi/chapter-03-aroh-patjhad-mein-tooti-pattiyan-hi.md) |
 
-**कुल उपलब्ध:** 10 अध्याय/पाठ (5 विषयों में)।
+**कुल उपलब्ध:** 15 प्रारंभिक अध्याय/पाठ (5 विषयों में)।
 
 **PDF:** किसी नोट्स फ़ाइल को खोलकर ब्राउज़र के Print विकल्प से Save as PDF किया जा सकता है। अभी अलग से डाउनलोड करने योग्य PDF फ़ाइलें उपलब्ध नहीं हैं।
 
