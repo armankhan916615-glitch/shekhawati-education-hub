@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>अध्याय नोट्स | Sekhawati Education Hub</title>
+<style>
+:root{--navy:#173b72;--orange:#e58a24;--ink:#202b3c;--muted:#64748b;--bg:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari",Arial,sans-serif;line-height:1.85}
+.top{background:var(--navy);color:white;padding:18px max(20px,calc((100% - 920px)/2))}.top a{color:#ffd08e;text-decoration:none;font-weight:700}.top h1{font-size:clamp(22px,4vw,32px);line-height:1.4;margin:12px 0 4px}.top p{margin:0;color:#e3ebf8}
+main{max-width:920px;margin:24px auto;padding:0 16px}.paper{background:white;padding:clamp(20px,5vw,48px);border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 8px 28px #173b7210}
+#content h1,#content h2,#content h3{color:var(--navy);line-height:1.5;margin-top:1.5em}#content h1{font-size:2rem;border-bottom:2px solid #e8edf5;padding-bottom:12px;margin-top:0}#content h2{font-size:1.45rem;border-left:4px solid var(--orange);padding-left:12px}#content h3{font-size:1.15rem}#content p{margin:12px 0}#content li{margin:7px 0}#content blockquote{background:#fff7e9;border-left:4px solid var(--orange);padding:10px 18px;margin:18px 0}#content code{background:#eef2f8;padding:2px 6px;border-radius:5px}#content pre{overflow:auto;background:#17233d;color:white;padding:16px;border-radius:9px}#content table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}#content th,#content td{border:1px solid #dbe3ef;padding:9px;text-align:left}#content th{background:#eef3fa}#content img{max-width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.actions button{border:0;border-radius:8px;padding:10px 16px;background:var(--navy);color:white;font-weight:700;cursor:pointer}.actions button:last-child{background:var(--orange)}.status{color:var(--muted);text-align:center;padding:32px}
+@media print{body{background:white}.top,.actions{display:none}main{margin:0;max-width:none;padding:0}.paper{box-shadow:none;border:0;padding:0}#content h2{break-after:avoid}#content p,#content li{orphans:3;widows:3}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body><header class="top"><a href="index.html">← कक्षा 12 नोट्स पुस्तकालय</a><h1 id="title">अध्याय नोट्स</h1><p>Sekhawati Education Hub · RBSE कक्षा 12</p></header>
+<main><div class="actions"><button onclick="window.print()">Print / Save as PDF</button><button onclick="location.href='index.html'">विषय सूची</button></div><article class="paper"><div id="content" class="status">नोट्स लोड हो रहे हैं…</div></article></main>
+<script>
+(async function(){
+ const target=document.getElementById('content'), heading=document.getElementById('title');
+ const file=new URLSearchParams(location.search).get('file')||'';
+ if(!/^(physics|chemistry|biology|english|hindi)\/[-a-z0-9]+\.md$/i.test(file)){target.textContent='अध्याय फ़ाइल का पता सही नहीं है।';return;}
+ try{
+  const response=await fetch(file);if(!response.ok)throw new Error('फ़ाइल लोड नहीं हुई ('+response.status+')');
+  const markdown=await response.text();if(!window.marked)throw new Error('नोट्स रेंडरर लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।');
+  target.className='';target.innerHTML=marked.parse(markdown);
+  const first=target.querySelector('h1');if(first)heading.textContent=first.textContent;
+  document.title=(first?first.textContent:'अध्याय नोट्स')+' | Sekhawati Education Hub';
+  if(window.MathJax&&window.MathJax.typesetPromise)await MathJax.typesetPromise([target]);
+ }catch(error){target.className='status';target.textContent='नोट्स अभी नहीं खुल पाए: '+error.message;}
+})();
+</script></body></html>
